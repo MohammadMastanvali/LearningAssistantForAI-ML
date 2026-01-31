@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Code Generation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>💻 Code Generation</h2>
+    <p class="subtitle">
+        Generate complete Python code for ML algorithms 🌿
+    </p>
+
+    <label><strong>Enter algorithm name</strong></label>
+    <input id="topic" placeholder="Example: Linear Regression, KNN, K-Means">
+
+    <button onclick="generateCode()">⚙️ Generate Code</button>
+
+    <div class="audio-card" style="margin-top:25px;">
+        <h3>📄 Generated Code</h3>
+        <pre id="codeOutput" style="white-space: pre-wrap;"></pre>
+        <p id="depsOutput"></p>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/code_generation.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Image Visualization</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4caf50, #f1e05a);
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    width: 520px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #5fd068, #f6e05e);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #f6e05e, #48bb78);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#status {
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+#imageResult {
+    margin-top: 20px;
+}
+
+#generatedImage {
+    display: none;
+    max-width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🖼 Image Visualization</h2>
+
+    <input id="topic" type="text" value="Convolutional Neural Network">
+
+    <button onclick="generateImage()">🎨 Generate Image</button>
+
+    <p id="status"></p>
+
+    <div id="imageResult">
+        <img id="generatedImage">
+    </div>
+</div>
+
+<script>
+async function generateImage() {
+    const topic = document.getElementById("topic").value;
+    const status = document.getElementById("status");
+    const img = document.getElementById("generatedImage");
+
+    status.innerText = "Generating image...";
+
+    const res = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic })
+    });
+
+    const data = await res.json();
+
+    img.src = data.image_url + "?t=" + Date.now(); // cache bust
+    img.style.display = "block";
+
+    status.innerText = "✅ Image generated successfully";
+}
+</script>
+
+</body>
+</html>

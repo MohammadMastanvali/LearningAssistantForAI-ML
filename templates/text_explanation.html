@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Text Explanation</h2>
+
+<input id="topic" class="form-control my-2" placeholder="Enter ML topic">
+<select id="length" class="form-select my-2">
+    <option value="brief">Brief</option>
+    <option value="comprehensive">Comprehensive</option>
+</select>
+
+<button class="btn btn-primary" onclick="generateText()">Generate</button>
+
+<div id="output" class="output-box mt-4"></div>
+
+<script src="{{ url_for('static', filename='js/text_explanation.js') }}"></script>
+
+{% endblock %}

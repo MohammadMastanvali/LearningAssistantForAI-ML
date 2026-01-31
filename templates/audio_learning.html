@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🎧 Audio Learning</h2>
+    <p class="subtitle">
+        Learn Machine Learning concepts through AI-generated audio 🌿🎶
+    </p>
+
+    <label><strong>Enter topic</strong></label>
+    <input id="topic" placeholder="Example: Decision Trees, KNN, Neural Networks">
+
+    <button onclick="generateAudio()">🎵 Generate Audio</button>
+
+    <div class="audio-card">
+        <h3>🎙️ Audio Lesson</h3>
+        <audio id="audioPlayer" controls></audio>
+        <p id="scriptOutput"></p>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/audio_learning.js') }}"></script>
+</body>
+</html>
